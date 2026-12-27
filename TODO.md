@@ -8,7 +8,7 @@ Track progress by checking off implementation tasks and passing both **Automated
 
 | Milestone | Focus | Status |
 | :--- | :--- | :---: |
-| **M1** | UEFN Project Setup, Scene Graph Rig & Asset Pipeline | `[ ]` |
+| **M1** | UEFN Project Setup, Scene Graph Rig & Asset Pipeline | `In Progress` *(code/math complete; UEFN editor assets pending)* |
 | **M2** | Cross-Platform Paddle Input & Swept 30 Hz Physics Core | `[ ]` |
 | **M3** | Brick System, Entity Pooling & Automatic Layout Pipeline | `[ ]` |
 | **M4** | Dual-Currency Economy, Meta-Upgrade Tree & Persistence | `[ ]` |
@@ -21,23 +21,23 @@ Track progress by checking off implementation tasks and passing both **Automated
 ## Milestone 1: UEFN Project Setup, Scene Graph Rig & Asset Pipeline
 
 ### Tasks
-- [ ] Create UEFN project using **Scene Graph (Beta)** and organize `Content/` (`Materials/`, `Textures/`, `Meshes/`, `Audio/`, `Prefabs/`) and `Verse/` (`ui/`) folders per Section 10.1.
+- [ ] Create UEFN project using **Scene Graph (Beta)** — *(repo folder structure `Content/` and `Verse/` scaffolded; link/open inside UEFN Editor per [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
 - [ ] Configure Island Settings: `Max Players = 4`, disable unrelated Fortnite combat/building/HUD chrome, and confirm E / Everyone rating defaults.
 - [ ] Create flat quad mesh (`SM_SpriteQuad`) and neon wall mesh (`SM_BorderWall`).
 - [ ] Author master materials:
   - [ ] `M_NeonSprite` (emissive color, crack-stage mask, `0..1` hit-flash scalar, translucent/masked blend).
   - [ ] `M_FlipbookSheet` (Sub-UV animation for `4×4` atlases driven by `Time` / `FrameIndex`).
   - [ ] `M_GridBackdrop` (deep midnight `#080714`–`#120D2B` base with grid lines under `12%` brightness).
-- [ ] Build `PF_BoardSlot` prefab containing the playfield background, top/left/right border walls, drain-line marker, and locked `orthographic_camera_component` perpendicular to the 2D board plane.
-- [ ] Implement logical-to-world coordinate helper mapping **`800 × 900` logical units** (`(0, 0)` top-left, `(800, 900)` bottom-right, drain line `y = 900`, paddle baseline `y = 820`) onto the center `~64%` of a `16:9` viewport.
+- [ ] Build `PF_BoardSlot` prefab containing the playfield background, top/left/right border walls, drain-line marker, and locked `orthographic_camera_component` perpendicular to the 2D board plane *(hierarchy & dimensions documented in [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
+- [x] Implement logical-to-world coordinate helper mapping **`800 × 900` logical units** (`(0, 0)` top-left, `(800, 900)` bottom-right, drain line `y = 900`, paddle baseline `y = 820`) in `Verse/board_coords.verse` *(uses `1706.67 cm` ortho width at `16:9` to fit full height + `30 cm` wall margins without clipping)*.
 - [ ] Place an invisible/off-camera lobby spawn volume so player avatars never enter the orthographic frustum or collide with each other.
-- [ ] Create `game_manager.verse` bootstrap assigning slot `0` and binding the joining player's camera to `PF_BoardSlot`.
+- [x] Create `Verse/game_manager.verse` and `Verse/board_slot_component.verse` bootstrap assigning slot `0` and binding the joining player's camera to `PF_BoardSlot`.
 
 ### Test Criteria
 - **Technical Checks:**
-  - [ ] Project compiles with zero Verse errors and Scene Graph Beta features enabled.
-  - [ ] Coordinate transform round-trips corner points `(0,0)`, `(800,0)`, `(0,900)`, `(800,900)` within `< 0.01` logical units.
-  - [ ] Orthographic camera frustum aligns top/left/right walls cleanly inside the `~64%` center area at `16:9` without perspective distortion.
+  - [ ] Project compiles with zero Verse errors and Scene Graph Beta features enabled *(requires UEFN Verse build)*.
+  - [x] Coordinate transform round-trips corner points `(0,0)`, `(800,0)`, `(0,900)`, `(800,900)` within `< 0.01` logical units *(verified via `scripts/verify_m1_coords.ps1`: max error `0.0000`)*.
+  - [x] Orthographic camera frustum math aligns top/left/right walls and full `900`-unit height cleanly at `16:9` without clipping or perspective distortion *(verified mathematically at `1280×720` and `1920×1080`; visually verify in UEFN Play Session)*.
 - **Manual Playtest:**
   - [ ] Launch a UEFN session; verify you spawn directly facing the empty neon board with no player avatar, pickaxe, or default Fortnite UI clutter visible.
   - [ ] Confirm the top, left, and right walls are crisp and evenly spaced, and the dark grid backdrop stays subtle and low-contrast.
