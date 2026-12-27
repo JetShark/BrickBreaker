@@ -50,7 +50,8 @@ game_manager<public> := class(creative_device):
 
         for (SlotComp : BoardSlots):
             if (SlotComp.SlotIndex < MaxActiveSlots and SlotComp.IsAvailable()?):
-                if (SlotComp.BindPlayer(JoiningPlayer)?):
+                Bound := SlotComp.BindPlayer(JoiningPlayer)
+                if (Bound?):
                     if (set PlayerSlotMap[JoiningPlayer] = SlotComp.SlotIndex):
                         Print("[BrickBreaker] Bound player to board slot {SlotComp.SlotIndex}.")
                         return
@@ -66,5 +67,5 @@ game_manager<public> := class(creative_device):
                     Print("[BrickBreaker] Released board slot {AssignedIndex}.")
             var UpdatedMap : [player]int = map{}
             for (Key -> Value : PlayerSlotMap, Key <> LeavingPlayer):
-                set UpdatedMap[Key] = Value
+                if (set UpdatedMap[Key] = Value) {}
             set PlayerSlotMap = UpdatedMap

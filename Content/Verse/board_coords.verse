@@ -70,24 +70,24 @@ board_coords<public> := module:
         ComputeOrthoWidthCm(TargetViewportAspect)
 
     # Convert logical (X, Y) + layer depth (cm) to slot-local LUF vector3.
-    LogicalToLocal<public>(LogicalX:float, LogicalY:float, LayerDepthCm:float)<computes> : vector3 =
+    LogicalToLocal<public>(LogicalX:float, LogicalY:float, LayerDepthCm:float)<transacts> : vector3 =
         vector3:
             Left := (BoardHalfWidth - LogicalX) * CmPerLogicalUnit
             Up := (BoardHalfHeight - LogicalY) * CmPerLogicalUnit
             Forward := LayerDepthCm
 
     # Convert logical_point + layer depth (cm) to slot-local LUF vector3.
-    LogicalPointToLocal<public>(Point:logical_point, LayerDepthCm:float)<computes> : vector3 =
+    LogicalPointToLocal<public>(Point:logical_point, LayerDepthCm:float)<transacts> : vector3 =
         LogicalToLocal(Point.X, Point.Y, LayerDepthCm)
 
     # Convert slot-local LUF vector3 back to logical (X, Y).
-    LocalToLogical<public>(LocalPos:vector3)<computes> : logical_point =
+    LocalToLogical<public>(LocalPos:vector3)<transacts> : logical_point =
         logical_point:
             X := BoardHalfWidth - (LocalPos.Left / CmPerLogicalUnit)
             Y := BoardHalfHeight - (LocalPos.Up / CmPerLogicalUnit)
 
     # Compute the world-space origin offset for a board slot index (0..3).
-    SlotWorldOrigin<public>(SlotIndex:int)<computes> : vector3 =
+    SlotWorldOrigin<public>(SlotIndex:int)<transacts> : vector3 =
         vector3:
             Left := -(SlotIndex * 1.0) * SlotSpacingCm
             Up := 0.0
@@ -105,7 +105,7 @@ board_coords<public> := module:
             DesiredX
 
     # Compute the logical center of a brick cell (Col: 0..11, Row: 0..9).
-    BrickCellCenter<public>(Col:int, Row:int)<computes> : logical_point =
+    BrickCellCenter<public>(Col:int, Row:int)<transacts> : logical_point =
         CellW := BrickGridWidth / (BrickCols * 1.0)
         CellH := BrickGridHeight / (BrickRows * 1.0)
         logical_point:
