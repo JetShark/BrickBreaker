@@ -49,7 +49,7 @@ To achieve true 2D sprite/flipbook arcade gameplay in UEFN while preserving the 
 3. **Active Run:** Real-time continuous Breakout. The ball bounces off walls, paddle, and bricks. Player steers bounces via paddle hit-offset, triggers **Dash / Power-Bump** on cooldown, and collects floating Shard/Core pickups (or auto-collects via magnet / clear).
 4. **Run End:** Ends immediately when either:
    - **Wave Cleared:** All destructible bricks (excluding Indestructible) reach 0 HP. Awards wave-clear **Core** bonus + auto-collects remaining loot shards. Increments progression **Tier +1**.
-   - **All Balls Lost:** Zero active balls remain above the drain line. Player keeps all collected Shards/Cores from the run. Current **Tier** remains unchanged *(default assumption—configurable balance constant)*.
+   - **All Balls Lost:** Zero active balls remain above the drain line. Player keeps all collected Shards/Cores from the run. Current **Tier** remains unchanged.
 5. **Main / Upgrade Screen:** Overlay opens over the player's board slot (or dimmed background). Player spends **Shards** and **Cores** on permanent upgrades, checks the **Leaderboard**, toggles **Music/FX**, optionally opens **Spectate** to watch another active player's board, or clicks **Next Run**.
 6. **Optional Save Reset:** Available from the Main / Upgrade screen via a two-step confirmation dialog ("Reset / New Save").
 7. **Next Run:** Returns to **Pre-Launch (Ready)** with a freshly auto-selected layout scaled to the player's current Tier.
@@ -103,7 +103,7 @@ Higher-priority handlers consume inputs so menu clicks never accidentally launch
 Each board uses a canonical logical 2D coordinate space mapped cleanly onto a flat 3D plane (local board coordinates in meters/cm, arbitrary visual scale):
 - **Aspect Ratio:** Full-screen `16:9` viewport framed as:
   - **Left Sidebar (~18% width):** Tier indicator, Run Score, Combo multiplier & decay meter, Active Balls (`N / 20`), Wave progress bar.
-  - **Center Playfield (~64% width):** Logical `1000 × 1000` (or `4:5` / `5:6` tall arcade ratio, recommended **`800 × 900` logical units**) bordered by glowing top/left/right neon walls and an open bottom drain line.
+  - **Center Playfield (~64% width):** Logical **`800 × 900` units** (`top-down` origin: `(0, 0)` at top-left, `(800, 900)` at bottom-right), bordered by glowing top/left/right neon walls and an open bottom drain line at `y = 900`.
   - **Right Sidebar (~18% width):** Shards, Cores, Upgrade quick-status icons, Dash cooldown ring, Spectate/Leaderboard/Mute buttons (during idle/between runs).
 - **Brick Grid:** `12 columns × 10 rows` maximum layout grid inside the upper `~62%` of the playfield, leaving clear launch & bounce space above the paddle.
 - **Paddle Baseline:** Centered horizontally at `y = 820` (top-down logical coords or bottom-up `y = 80`), moving strictly horizontally inside `[wallLeft + paddleHalfW, wallRight - paddleHalfW]`.
@@ -179,9 +179,9 @@ Standard discrete overlaps fail when upgraded balls move fast. The server simula
     - Brick HP scales smoothly with Tier (e.g., `BaseHP * (1.0 + 0.18 * (Tier - 1) + 0.02 * (Tier - 1)^1.5)`).
     - **Palette Rotation:** Shifts neon accent palette every Tier band (e.g., Miami Cyan/Pink → Acid Lime/Purple → Solar Amber/Red → Deep Cobalt/Gold).
     - **Modifier Injection (Tier 3+):** Slight probability to promote select `N` bricks to `M`, `E`, or `L` while guaranteeing no destructible brick is ever fully sealed inside `I` bricks (reachability check at generation time).
-  - **Tier Change Rule** *(default; balance-tunable)*:
+  - **Tier Change Rule** (tunable balance config):
     - **Wave Cleared:** `Tier += 1`
-    - **All Balls Lost:** `Tier` stays unchanged, but a fresh layout is auto-picked so players never get stuck repeating the exact same board.
+    - **All Balls Lost:** `Tier` stays unchanged, and a fresh layout is auto-picked so players never get stuck repeating the exact same board.
 
 ### Example Layout Definition
 ```text
@@ -255,7 +255,7 @@ Standard discrete overlaps fail when upgraded balls move fast. The server simula
 
 ### 7.4 Save Reset Option
 - Main / Upgrade screen includes a subtle **"Reset / New Save"** button in a corner utility bar.
-- Triggers a two-step modal warning that all Shards, Cores, Tier progress, and Upgrades will be permanently cleared (Leaderboard personal bests can either remain or be cleared together; **recommended default: clear all progression & reset Tier to 1, preserve optional all-time lifetime stats flag**).
+- Triggers a two-step modal warning that all Shards, Cores, `CurrentTier` (reset to `1`), Upgrades, and `RecentLayoutIndices` will be permanently cleared. Lifetime personal-best stats (`HighestTierCleared`, `BestRunScore`, `TotalBricksBroken`, `BestClearTimeSeconds`) remain preserved.
 - **No Prestige / Rebirth currency in v1.**
 
 ---
@@ -278,7 +278,8 @@ Standard discrete overlaps fail when upgraded balls move fast. The server simula
 - **Active HUD:** Clean neon wireframe sidebars + compact top strip. Minimal text clutter so the center playfield dominates.
 - **Upgrade Screen:** Categorized 4-tab layout (`Ball`, `Paddle`, `Synergies`, `Economy`) displaying icon, name, rank pips (`3/10`), current → next stat preview, Shards/Cores cost button (disabled state when unaffordable), and prominent **"NEXT RUN"** CTA button.
 - **Top Utility Bar (between runs):** `Leaderboard` tab, `Spectate` button (shows count of active players), `Audio Mute` toggle, `FX Intensity` toggle (Full / Reduced Shake), and `Reset Save`.
-- **Leaderboard Metrics (Session + Persistent):**
+- **Leaderboard Metrics (Personal Bests + Live Session Comparison):**
+  - Displays each connected player's (1–4 players) persisted personal bests alongside the current server session rankings; Verse `weak_map(player, ...)` persistence is per-player only and does not provide cross-server global leaderboards of offline players.
   - Highest Tier Cleared
   - Best Single-Run Score
   - Total Bricks Broken
@@ -334,7 +335,7 @@ BrickBreaker/
     ├── layout_catalog.verse        # 15-25+ handcrafted layouts + auto-picker + tier scaler
     ├── upgrade_tree.verse          # Upgrade definitions, cost math, stat aggregator
     ├── persistence.verse           # <persistable> player profile & save/reset logic
-    ├── leaderboard_service.verse   # Session & persistent top stats
+    ├── leaderboard_service.verse   # Connected-player session rankings & personal bests
     ├── spectate_controller.verse   # Camera switching & read-only spectate binding
     └── ui/
         ├── hud_widget.verse        # Active HUD sidebars & popups
@@ -375,7 +376,7 @@ player_save_data<public> := class<final><persistable>:
     BestClearTimeSeconds<public> : float = 0.0
     # Upgrade ID -> current rank (flat array or map of compact int keys)
     UpgradeRanks<public> : [int]int = map{}
-    # History to prevent immediate repeat layouts
+    # History capped to the last 3 played layouts to prevent immediate repeats and unbounded growth
     RecentLayoutIndices<public> : []int = array{}
     # User preferences
     MusicMuted<public> : logic = false
@@ -385,7 +386,7 @@ player_save_data<public> := class<final><persistable>:
 ### 10.4 Performance & Publishing Checklist
 - **Pool Everything:** Pre-allocate entity pools per slot (`20` balls, `12` lasers, `40` loot orbs, `120` brick slots, `16` VFX flipbook quads) on slot init; toggle visibility/transform rather than spawning/destroying Scene Graph entities mid-combo.
 - **Spatial Brick Lookup:** Because bricks sit on a uniform `12 × 10` grid, test only the cells overlapped by the swept ball's bounding box (`O(1)` average checks instead of iterating all 120 bricks).
-- **Save Throttling:** Write `<persistable>` updates on **Run End**, **Upgrade Purchase**, **Toggle Change**, and **Reset Save**—never per brick break.
+- **Save Throttling & Size Checks:** Write `<persistable>` updates on **Run End**, **Upgrade Purchase**, **Toggle Change**, and **Reset Save**—never per brick break. Guard writes with `FitsInPlayerMap()` against the module-scoped `weak_map(player, player_save_data)` so saves stay within Fortnite's per-player persistence ceiling, and cap `RecentLayoutIndices` at `3` entries.
 - **Memory & Cross-Play:** Compress sprite sheets cleanly, limit translucent overdraw, keep HUD readable at `720p` Switch/mobile widths, and verify UEFN Island Validation passes under Scene Graph Beta publishing rules.
 - **Age Rating & Compliance:** Abstract neon blocks, zero violence/gore, zero chat dependency—suitable for Fortnite **E / Everyone** rating.
 
