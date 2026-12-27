@@ -21,7 +21,7 @@ Track progress by checking off implementation tasks and passing both **Automated
 ## Milestone 1: UEFN Project Setup, Scene Graph Rig & Asset Pipeline
 
 ### Tasks
-- [ ] Create UEFN project using **Scene Graph (Beta)** — *(repo folder structure `Content/` and `Verse/` scaffolded; link/open inside UEFN Editor per [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
+- [ ] Create UEFN project using **Scene Graph (Beta)** — *(project `BrickBreaker.uefnproject` created at repo root with Scene Graph enabled; folder structure under `Content/` and `Content/Verse/` ready per [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
 - [ ] Configure Island Settings: `Max Players = 4`, disable unrelated Fortnite combat/building/HUD chrome, and confirm E / Everyone rating defaults.
 - [ ] Create flat quad mesh (`SM_SpriteQuad`) and neon wall mesh (`SM_BorderWall`).
 - [ ] Author master materials:
@@ -29,9 +29,9 @@ Track progress by checking off implementation tasks and passing both **Automated
   - [ ] `M_FlipbookSheet` (Sub-UV animation for `4×4` atlases driven by `Time` / `FrameIndex`).
   - [ ] `M_GridBackdrop` (deep midnight `#080714`–`#120D2B` base with grid lines under `12%` brightness).
 - [ ] Build `PF_BoardSlot` prefab containing the playfield background, top/left/right border walls, drain-line marker, and locked `orthographic_camera_component` perpendicular to the 2D board plane *(hierarchy & dimensions documented in [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
-- [x] Implement logical-to-world coordinate helper mapping **`800 × 900` logical units** (`(0, 0)` top-left, `(800, 900)` bottom-right, drain line `y = 900`, paddle baseline `y = 820`) in `Verse/board_coords.verse` *(uses `1706.67 cm` ortho width at `16:9` to fit full height + `30 cm` wall margins without clipping)*.
+- [x] Implement logical-to-world coordinate helper mapping **`800 × 900` logical units** (`(0, 0)` top-left, `(800, 900)` bottom-right, drain line `y = 900`, paddle baseline `y = 820`) in `Content/Verse/board_coords.verse` *(uses `1706.67 cm` ortho width at `16:9` to fit full height + `30 cm` wall margins without clipping)*.
 - [ ] Place an invisible/off-camera lobby spawn volume so player avatars never enter the orthographic frustum or collide with each other.
-- [x] Create `Verse/game_manager.verse` and `Verse/board_slot_component.verse` bootstrap assigning slot `0` and binding the joining player's camera to `PF_BoardSlot`.
+- [x] Create `Content/Verse/game_manager.verse` and `Content/Verse/board_slot_component.verse` bootstrap assigning slot `0` and binding the joining player's camera to `PF_BoardSlot`.
 
 ### Test Criteria
 - **Technical Checks:**

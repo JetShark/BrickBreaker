@@ -1,0 +1,72 @@
+{
+	"fileVersion": 15,
+	"title": "BrickBreaker",
+	"description": "",
+	"keyArt": "Resources/Icon128.png",
+	"docsUrl": "",
+	"apiAccess": "Private",
+	"bindings":
+	{
+		"projectId": "92fa2368-698e-4186-b9c1-a632baca9a1e",
+		"modules":
+		{
+			"0953ea20-5498-4d3e-96f3-49f1ec25e5e3": "0953ea20-5498-4d3e-96f3-49f1ec25e5e3"
+		},
+		"bSuppressAutomaticVersePathAssignment": false,
+		"projectVersePath": ""
+	},
+	"compatibilityVersion": "44.10",
+	"requiredRedirectorStartingVersion": "44.10.61568780",
+	"editorPermissions": [],
+	"epicApp": "",
+	"sortPriority": 0,
+	"featureSet": "",
+	"characterTemplatePath": "",
+	"plugins": [
+		{
+			"name": "0953ea20-5498-4d3e-96f3-49f1ec25e5e3",
+			"bIsRoot": true,
+			"bIsPublic": false
+		}
+	],
+	"dataSets":
+	{
+		"matchmaking":
+		{
+			"maxPlayers": 16,
+			"maxTeamCount": 1,
+			"maxTeamSize": 16,
+			"maxSocialPartySize": 16,
+			"allowJoinInProgress": true,
+			"allowSquadFillOption": false,
+			"islandQueuePrivacy": "Public",
+			"minPlayers": 1,
+			"overtimePlayerTarget": 1,
+			"queueMainDuration": 0,
+			"queueOvertimeDuration": 0,
+			"useSkillBasedMatchmaking": false,
+			"ratingType": "",
+			"splitscreenDisabled": false,
+			"version": 1
+		},
+		"experimental":
+		{
+			"bareSkeletalMeshComponent":
+			{
+				"bIsBareSkeletalMeshComponentEnabled": true
+			},
+			"sceneGraph":
+			{
+				"bIsSceneGraphSystemAllowed": true,
+				"bEnableOneFilePerEntity": false
+			},
+			"version": 1
+		},
+		"ugcLocalization":
+		{
+			"nativeCulture": "en",
+			"culturesToGenerate": [],
+			"poFormat": "Unreal"
+		}
+	}
+}

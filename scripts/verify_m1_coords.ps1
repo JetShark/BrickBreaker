@@ -1,5 +1,5 @@
 # Verifies Milestone 1 logical <-> local LUF coordinate math and 16:9 orthographic frustum fit.
-# Mirrors constants and formulas from Verse/board_coords.verse.
+# Mirrors constants and formulas from Content/Verse/board_coords.verse.
 
 $ErrorActionPreference = 'Stop'
 

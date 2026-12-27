@@ -74,3 +74,15 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+**/DerivedDataCache/*
+
+# Nested editor/build safety patterns
+**/Binaries/*
+**/Intermediate/*
+**/Saved/*
+
+# Unreal Revision Control (URC) local repository data
+.lore/
+**/.lore/
+.loreignore
+**/.loreignore

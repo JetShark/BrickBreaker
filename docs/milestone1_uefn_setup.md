@@ -1,9 +1,9 @@
 # Milestone 1 — UEFN Editor Setup Guide
 
-Because UEFN `.uefnproject`, `.umap`, and `.uasset` files are binary engine assets created interactively in the editor, this guide walks through the exact in-editor steps required to pair with the Verse code already created in `Verse/`.
+Because UEFN `.uefnproject`, `.umap`, and `.uasset` files are binary engine assets created interactively in the editor, this guide walks through the exact in-editor steps required to pair with the Verse code already created in `Content/Verse/`.
 
 > [!IMPORTANT]
-> **Aspect-Ratio Math Catch (Fixed in `Verse/board_coords.verse`):**
+> **Aspect-Ratio Math Catch (Fixed in `Content/Verse/board_coords.verse`):**
 > `specification.md` mentions a `~64%` center playfield width at `16:9` with logical `800 × 900` units. With **square pixels** (so balls stay true circles), fitting the full `900`-unit board height on `16:9` requires:
 > - **Tight fit (`H = 900`):** `OrthographicProjectionWidth = 1600.0 cm` (`50.0%` center width, `25.0%` sidebars each).
 > - **With `30 cm` top/bottom neon wall margin (`H = 960`, default in `board_coords.verse`):** `OrthographicProjectionWidth = 1706.67 cm` (`46.9%` center width, `26.6%` sidebars each).
@@ -12,20 +12,27 @@ Because UEFN `.uefnproject`, `.umap`, and `.uasset` files are binary engine asse
 
 ---
 
-## 1. Create / Open the UEFN Project
-1. Open **Unreal Editor for Fortnite (UEFN)**.
-2. Create a new blank island project named `BrickBreaker` inside or linked to this repository (or copy `Verse/` and `Content/` folders into your UEFN project's root).
-3. In **Project Settings → Beta Access**, enable **Scene Graph**.
-4. Confirm folder layout matches:
+## 1. Create, Flatten, & Open the UEFN Project
+1. Open **Unreal Editor for Fortnite (UEFN)**, create a new blank island project named `BrickBreaker` inside the repository folder, enable **Scene Graph** in **Project Settings → Beta Access**, and close UEFN.
+2. *(One-time repo cleanup — already completed for this repo)* Move the contents of the nested `BrickBreaker/` project subfolder up to the repository root:
+   - **Merge** `BrickBreaker/Content/` into root `Content/` (without overwriting existing subfolders).
+   - Move `BrickBreaker.uefnproject`, `*.uplugin`, `Resources/`, `Saved/`, `.lore/`, and `.loreignore` up to the root, then remove the empty nested `BrickBreaker/` folder.
+   - Move any root `Verse/` files into **`Content/Verse/`** so UEFN discovers and compiles them.
+3. *(One-time VCS hygiene — already completed for this repo)* Keep Git and Unreal Revision Control (URC) separated:
+   - In **`.gitignore`**, exclude `.lore/`, `**/.lore/`, `.loreignore`, `**/.loreignore`, and nested `**/Saved/*`, `**/Intermediate/*`, `**/Binaries/*`, `**/DerivedDataCache/*` so URC data and editor caches are never committed to GitHub.
+   - In **`.loreignore`**, exclude `README.md`, `specification.md`, `TODO.md`, `.gitignore`, `.loreignore`, `docs`, and `scripts` so URC does not track repo documentation/scripts alongside Git.
+4. Reopen UEFN and browse directly to **`BrickBreaker.uefnproject`** at the repository root (skip the stale nested recent-project shortcut).
+5. Verify in **Project Settings → Beta Access** that **Scene Graph** is enabled (already enabled in `BrickBreaker.uefnproject`).
+6. Confirm folder layout under `Content/` matches:
    - `Content/Materials/`
    - `Content/Textures/`
    - `Content/Meshes/`
    - `Content/Audio/`
    - `Content/Prefabs/`
-   - `Verse/ui/`
+   - `Content/Verse/` (with `Content/Verse/ui/`)
 
 ## 2. Configure Island Settings
-1. **Max Players:** `4`
+1. **Max Players:** `4` *(currently `16` in `BrickBreaker.uefnproject` — update in Island Settings)*.
 2. **Teams:** Free For All (`1` player per team) or Cooperative (disable team indicators).
 3. **HUD / Player Chrome:** Disable unused Fortnite widgets (Minimap, Resources, Quickbar, Health/Shield bars, Build mode, Pickaxe/Weapons, Fall Damage, Damage Numbers).
 4. **Game Start:** Start Game immediately on join (`Auto Start` countdown `0 s` / minimal for dev).
