@@ -38,15 +38,22 @@ Because UEFN `.uefnproject`, `.umap`, and `.uasset` files are binary engine asse
 4. **Game Start:** Start Game immediately on join (`Auto Start` countdown `0 s` / minimal for dev).
 5. **Creator Portal / Rating defaults:** No violence, no voice/text chat dependency (E / Everyone target).
 
-## 3. Create Base Meshes (`Content/Meshes/`)
-Using **Modeling Mode** (or imported simple OBJ/FBX):
-1. **`SM_SpriteQuad`:**
-   - Flat `100 cm × 100 cm` quad oriented facing **`-Forward`** (in LUF space) with clean `0..1` UVs.
-   - Pivot centered at `(0, 0, 0)`.
-   - Collision disabled (physics runs in deterministic Verse code).
-2. **`SM_BorderWall`:**
-   - Clean beveled rectangular strip (`100 cm` base unit scaled per side wall / top wall) with emissive neon trim slot.
-   - Collision disabled.
+## 3. Import Base Meshes (`Content/Meshes/`)
+Source meshes are generated in **`SourceArt/Meshes/`** by [generate_m1_meshes.ps1](../scripts/generate_m1_meshes.ps1) and verified by [verify_m1_meshes.ps1](../scripts/verify_m1_meshes.ps1) (all authored in Unreal Z-up, front-facing `-X` / `-Forward` in Verse LUF, centered pivot `(0,0,0)`):
+
+1. **`SM_SpriteQuad.obj`** (+ `SM_SpriteQuad.mtl`):
+   - Flat `100 cm × 100 cm` quad facing `-Forward` with clean `0..1` UVs and **1 material slot** (`Mat_Sprite`).
+2. **`SM_BorderWall_H.obj`** (+ `SM_BorderWall_H.mtl`):
+   - Top wall (`824 × 12 × 12 cm`) with an unstretched `3 cm × 3 cm` 45° front bevel and **2 material slots** (`Mat_WallBody`, `Mat_WallNeonTrim`).
+3. **`SM_BorderWall_V.obj`** (+ `SM_BorderWall_V.mtl`):
+   - Side wall (`12 × 900 × 12 cm`) with a matching unstretched `3 cm × 3 cm` 45° front bevel and **2 material slots** (`Mat_WallBody`, `Mat_WallNeonTrim`).
+
+### UEFN Import Settings
+Drag `SM_SpriteQuad.obj`, `SM_BorderWall_H.obj`, and `SM_BorderWall_V.obj` into **`Content/Meshes/`** in UEFN's Content Browser:
+- **Collision → Auto Generate Collision:** **Off** (physics runs in deterministic Verse code; confirm `0` simple collision primitives in Static Mesh Editor).
+- **Build Nanite:** **Off** (simple 2–20 triangle meshes).
+- **Import Uniform Scale:** `1.0` (`1 unit = 1 cm`).
+- **Orientation check:** Confirm the front face (`Mat_WallNeonTrim` / `Mat_Sprite`) points toward `-Forward` (`OrthoCamera`). If UEFN's Interchange OBJ dialog applies a Y-up → Z-up rotation, adjust **Import Rotation** once and reimport.
 
 ## 4. Author Master Materials (`Content/Materials/`)
 1. **`M_NeonSprite`:**
@@ -80,12 +87,12 @@ PF_BoardSlot (Entity)
 ├── Backdrop (SM_SpriteQuad -> M_GridBackdrop)
 │   ├── Position: (Left = 0, Up = 0, Forward = 20 cm)
 │   └── Scale: (8.0, 9.0, 1.0) -> covers 800 x 900 cm
-├── TopWall (SM_BorderWall -> neon border MI)
-│   └── Position: (Left = 0, Up = 456 cm, Forward = 10 cm), width = 824 cm, height = 12 cm
-├── LeftWall (SM_BorderWall -> neon border MI)
-│   └── Position: (Left = 406 cm, Up = 0, Forward = 10 cm), width = 12 cm, height = 900 cm
-├── RightWall (SM_BorderWall -> neon border MI)
-│   └── Position: (Left = -406 cm, Up = 0, Forward = 10 cm), width = 12 cm, height = 900 cm
+├── TopWall (SM_BorderWall_H -> Mat_WallBody + Mat_WallNeonTrim MI)
+│   └── Position: (Left = 0, Up = 456 cm, Forward = 10 cm), Scale = (1.0, 1.0, 1.0)
+├── LeftWall (SM_BorderWall_V -> Mat_WallBody + Mat_WallNeonTrim MI)
+│   └── Position: (Left = 406 cm, Up = 0, Forward = 10 cm), Scale = (1.0, 1.0, 1.0)
+├── RightWall (SM_BorderWall_V -> Mat_WallBody + Mat_WallNeonTrim MI)
+│   └── Position: (Left = -406 cm, Up = 0, Forward = 10 cm), Scale = (1.0, 1.0, 1.0)
 ├── DrainLineMarker (SM_SpriteQuad -> subtle dashed crimson/dim strip)
 │   └── Position: (Left = 0, Up = -450 cm, Forward = 10 cm), width = 800 cm, height = 4 cm
 └── OrthoCamera (Entity)

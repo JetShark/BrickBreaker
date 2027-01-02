@@ -1,0 +1,15 @@
+# SM_BorderWall_V materials
+newmtl Mat_WallBody
+Ka 0.03 0.03 0.06
+Kd 0.06 0.06 0.14
+Ks 0.25 0.25 0.35
+Ns 40.0
+d 1.0
+
+newmtl Mat_WallNeonTrim
+Ka 0.10 0.90 1.00
+Kd 0.10 0.90 1.00
+Ke 0.10 0.90 1.00
+Ks 0.50 0.50 0.50
+Ns 80.0
+d 1.0

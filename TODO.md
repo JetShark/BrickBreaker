@@ -21,9 +21,9 @@ Track progress by checking off implementation tasks and passing both **Automated
 ## Milestone 1: UEFN Project Setup, Scene Graph Rig & Asset Pipeline
 
 ### Tasks
-- [ ] Create UEFN project using **Scene Graph (Beta)** — *(project `BrickBreaker.uefnproject` created at repo root with Scene Graph enabled; folder structure under `Content/` and `Content/Verse/` ready per [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
-- [ ] Configure Island Settings: `Max Players = 4`, disable unrelated Fortnite combat/building/HUD chrome, and confirm E / Everyone rating defaults.
-- [ ] Create flat quad mesh (`SM_SpriteQuad`) and neon wall mesh (`SM_BorderWall`).
+- [x] Create UEFN project using **Scene Graph (Beta)** — *(project `BrickBreaker.uefnproject` created at repo root with Scene Graph enabled; folder structure under `Content/` and `Content/Verse/` ready per [docs/milestone1_uefn_setup.md](docs/milestone1_uefn_setup.md))*.
+- [x] Configure Island Settings: `Max Players = 4`, disable unrelated Fortnite combat/building/HUD chrome, and confirm E / Everyone rating defaults.
+- [ ] Import base meshes into `Content/Meshes/` (`SM_SpriteQuad`, `SM_BorderWall_H`, `SM_BorderWall_V` with collision off) — *(validated OBJ/MTL source meshes generated in `SourceArt/Meshes/` via `scripts/generate_m1_meshes.ps1` and verified via `scripts/verify_m1_meshes.ps1`; drag-and-drop import into UEFN pending)*.
 - [ ] Author master materials:
   - [ ] `M_NeonSprite` (emissive color, crack-stage mask, `0..1` hit-flash scalar, translucent/masked blend).
   - [ ] `M_FlipbookSheet` (Sub-UV animation for `4×4` atlases driven by `Time` / `FrameIndex`).
