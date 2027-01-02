@@ -33,10 +33,10 @@
 	{
 		"matchmaking":
 		{
-			"maxPlayers": 16,
-			"maxTeamCount": 1,
-			"maxTeamSize": 16,
-			"maxSocialPartySize": 16,
+			"maxPlayers": 4,
+			"maxTeamCount": 4,
+			"maxTeamSize": 4,
+			"maxSocialPartySize": 4,
 			"allowJoinInProgress": true,
 			"allowSquadFillOption": false,
 			"islandQueuePrivacy": "Public",
